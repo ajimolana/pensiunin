@@ -1,0 +1,366 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Plus Jakarta Sans Variable', sans-serif;
+    --color-good: var(--good);
+    --color-good-soft: var(--good-soft);
+    --color-warn: var(--warn);
+    --color-warn-soft: var(--warn-soft);
+    --color-bad: var(--bad);
+    --color-bad-soft: var(--bad-soft);
+    --color-brand-soft: var(--brand-soft);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: #fafafa;
+    --foreground: #101010;
+    --card: #ffffff;
+    --card-foreground: #101010;
+    --popover: #ffffff;
+    --popover-foreground: #101010;
+    --primary: oklch(0.55 0.095 195);
+    --primary-foreground: #ffffff;
+    --secondary: #f4f4f5;
+    --secondary-foreground: #18181b;
+    --muted: #f4f4f5;
+    --muted-foreground: #71717a;
+    --accent: #f4f4f5;
+    --accent-foreground: #18181b;
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: #e4e4e7;
+    --input: #e4e4e7;
+    --ring: oklch(0.55 0.095 195);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.875rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+    /* Chart series, validated with the dataviz palette script (light surface). */
+    /* Hero glow: Maulworks lights surfaces instead of shadowing them. */
+    --hero-glow: rgb(20 140 137 / 0.13);
+    /* Light and glow: Pensiunin has no photos, so atmosphere comes from these. */
+    --glow-accent: rgb(20 140 137 / 0.1);
+    --glow-good: rgb(34 160 90 / 0.12);
+    --glow-warn: rgb(214 150 20 / 0.14);
+    --glow-bad: rgb(220 70 60 / 0.12);
+    --line-glow: rgb(20 140 137 / 0.45);
+    --bd-1: rgb(87 229 225 / 0.16);
+    --bd-2: rgb(20 140 137 / 0.1);
+    --bd-3: rgb(245 180 60 / 0.1);
+    --bd-dot: rgb(16 16 16 / 0.07);
+    --bd-noise: 0.035;
+    --brand-soft: oklch(0.955 0.03 195);
+    /* Illustration palette (src/components/illustration.tsx). */
+    --il-main: oklch(0.62 0.1 193);
+    --il-deep: oklch(0.42 0.07 200);
+    --il-soft: oklch(0.91 0.04 193);
+    --il-accent: oklch(0.83 0.14 80);
+    --il-accent-deep: oklch(0.64 0.12 62);
+    --il-skin: oklch(0.85 0.06 62);
+    --il-hair: oklch(0.34 0.04 50);
+    --il-white: oklch(1 0 0);
+    --il-rice: oklch(0.93 0.035 85);
+    /* Status: always paired with an icon and a word. */
+    --good: oklch(0.52 0.13 155);
+    --good-soft: oklch(0.95 0.05 155);
+    --warn: oklch(0.6 0.13 70);
+    --warn-soft: oklch(0.96 0.06 85);
+    --bad: oklch(0.56 0.18 30);
+    --bad-soft: oklch(0.95 0.035 30);
+    --series-ean: #257de0;
+    --series-aan: #f47230;
+    --series-puc: #00b894;
+}
+
+.dark {
+    --background: #101010;
+    --foreground: #fafafa;
+    --card: #141414;
+    --card-foreground: #fafafa;
+    --popover: #161616;
+    --popover-foreground: #fafafa;
+    --primary: #57e5e1;
+    --primary-foreground: #101010;
+    --secondary: #1c1c1c;
+    --secondary-foreground: #fafafa;
+    --muted: #1c1c1c;
+    --muted-foreground: #a1a1aa;
+    --accent: #1c1c1c;
+    --accent-foreground: #fafafa;
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 12%);
+    --input: oklch(1 0 0 / 16%);
+    --ring: #57e5e1;
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+    /* Same hues stepped for the dark surface, validated separately. */
+    --hero-glow: rgb(87 229 225 / 0.14);
+    --glow-accent: rgb(87 229 225 / 0.13);
+    --glow-good: rgb(74 222 128 / 0.13);
+    --glow-warn: rgb(250 204 21 / 0.13);
+    --glow-bad: rgb(248 113 113 / 0.13);
+    --line-glow: rgb(255 255 255 / 0.28);
+    --bd-1: rgb(87 229 225 / 0.08);
+    --bd-2: rgb(16 30 33 / 0.95);
+    --bd-3: rgb(250 204 21 / 0.035);
+    --bd-dot: rgb(255 255 255 / 0.05);
+    --bd-noise: 0.06;
+    --brand-soft: rgb(87 229 225 / 0.1);
+    --il-main: #57e5e1;
+    --il-deep: #2b8f8c;
+    --il-soft: #1f3536;
+    --il-accent: oklch(0.8 0.13 80);
+    --il-accent-deep: oklch(0.62 0.11 62);
+    --il-skin: oklch(0.8 0.06 62);
+    --il-hair: oklch(0.28 0.03 50);
+    --il-white: #f4f4f5;
+    --il-rice: oklch(0.95 0.02 85);
+    --good: #4ade80;
+    --good-soft: rgb(74 222 128 / 0.1);
+    --warn: #facc15;
+    --warn-soft: rgb(250 204 21 / 0.1);
+    --bad: #f87171;
+    --bad-soft: rgb(248 113 113 / 0.1);
+    --series-ean: #338ced;
+    --series-aan: #e76624;
+    --series-puc: #00a888;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    /* Keep the scrollbar's space even on short pages, so the width never jumps between screens. */
+    scrollbar-gutter: stable;
+    }
+  /* Radix's scroll lock pads the body for the scrollbar it hides; the kept gutter already covers it. */
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
+    }
+}
+/* Thin, quiet scrollbars for mouse users only; touch keeps the native overlay scrollbars. */
+/* In the base layer so a utility such as [scrollbar-width:none] can still hide one. */
+@layer base {
+  @media (pointer: fine) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in oklab, var(--foreground) 22%, transparent) transparent;
+    }
+  }
+}
+
+@layer components {
+  /*
+   * The page backdrop, Maulworks' aurora without WebGL: three soft lights from the edges, a dot grid
+   * that fades out below the header, and a faint grain so the dark doesn't look like flat plastic.
+   */
+  .app-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    pointer-events: none;
+    background:
+      radial-gradient(56rem 36rem at 12% -8%, var(--bd-1), transparent 70%),
+      radial-gradient(48rem 34rem at 96% 6%, var(--bd-2), transparent 70%),
+      radial-gradient(60rem 36rem at 55% 112%, var(--bd-3), transparent 70%);
+  }
+  .app-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, var(--bd-dot) 1px, transparent 1.6px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, black 10%, transparent 75%);
+  }
+  .app-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: var(--bd-noise);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /*
+   * A card lit from one corner. Set --glow (a color token) and --glow-at (a position) per card;
+   * the default is the accent from the top right, as on the result hero.
+   */
+  .surface-glow {
+    background:
+      radial-gradient(var(--glow-size, 120% 140%) at var(--glow-at, 100% 0%), var(--glow, var(--hero-glow)), transparent 60%),
+      var(--card);
+  }
+  .hero-surface {
+    --glow: var(--hero-glow);
+  }
+  /* The one figure that matters gets a gradient, text color into the accent. */
+  .figure-gradient {
+    background: linear-gradient(100deg, var(--foreground) 35%, var(--primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Maulworks' top highlight: a hairline of light along a card's top edge. */
+  .top-line {
+    position: relative;
+  }
+  .top-line::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--line-glow), transparent);
+  }
+  .katex-display {
+    margin: 0.5rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25rem 0;
+  }
+}
+
+/*
+ * Formulas in the app's typeface. KaTeX's Computer Modern read as a different, heavier document
+ * pasted into the page. Unlayered and one class more specific than katex.css, which is unlayered
+ * too and loads later with the actuarial tab, so this wins either way.
+ */
+.tex .katex {
+  font-family: var(--font-sans);
+  font-size: 1.15em;
+}
+.tex .katex :is(.mord, .mrel, .mbin, .mopen, .mclose, .mpunct, .mop, .mathnormal, .mathit, .mathrm, .text) {
+  font-family: var(--font-sans);
+}
+.tex .katex .mathnormal {
+  font-style: italic;
+}
+
+/* Tailwind v4 leaves buttons with the arrow cursor; everything clickable here should say so. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="radio"]:not(:disabled),
+  [role="tab"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Paper, for "Save as PDF": the result page itself, light, without screen-only lighting. Interactive parts
+   carry print:hidden; the theme is switched to light around the print in result-story.tsx. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    animation: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .app-backdrop,
+  .top-line::before {
+    display: none !important;
+  }
+  .surface-glow {
+    background: var(--card) !important;
+  }
+  .figure-gradient {
+    background: none;
+    color: var(--primary);
+  }
+  /* A chart drawn at screen width scales down to the page instead of running off it. */
+  .recharts-surface {
+    max-width: 100%;
+    height: auto;
+  }
+  section {
+    break-inside: avoid;
+  }
+}
+
+/* The calculating mascot's gentle up-and-down. */
+@keyframes mascot-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
