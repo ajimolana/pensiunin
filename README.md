@@ -65,3 +65,7 @@ python -I scripts/gen_fixtures.py ../danapensiun/main.py src/engine/__fixtures__
 ## Built with
 
 React 19, TypeScript, Vite, Tailwind CSS v4, shadcn/ui, Recharts and KaTeX.
+
+## License
+
+The code is under the [MIT License](LICENSE). The Pensiunin name, logo and turtle mascot (`public/logo.png`, `public/favicon.png` and `public/mascot/`) are not covered by it: all rights reserved.
