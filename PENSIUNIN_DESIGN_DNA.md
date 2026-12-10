@@ -63,7 +63,7 @@ Section titles are **plain text** (`font-semibold`), with no icon: a tinted badg
 Read this before drawing, generating or restyling the turtle.
 - **The reference is `mascot/poses/hello.png`** (the logo). Attach it to the image model; words alone drift. `mascot/reference/` has older front, side, back and top pictures as extra help.
 - **All new mascot art comes from an AI image generator:** poses, other angles and new references. Write the prompt, the owner generates, the cut-out goes in `mascot/poses/`.
-- **Blender is not used any more** (owner, 2026-12-10). `scripts/mascot.py`, `mascot/turtle.blend`, `mascot/layers/`, `mascot/preview.png` and the other pictures in `mascot/poses/` are leftovers of that attempt: don't use them as references or put them in the app.
+- **Blender is not used any more** (owner, 2026-12-10). `scripts/mascot.py`, `mascot/turtle.blend`, `mascot/layers/`, `mascot/preview.png` and the other pictures in `mascot/poses/` are leftovers of that attempt, kept on this computer only and out of the repo: don't use them as references or put them in the app.
 - **Always the same:** a baby turtle lying low; a big round head in front of a dome shell much wider than the head; two stubby front feet; no neck, teeth or eyebrows. Closed happy eyes in the logo (open eyes are fine in poses).
 - **Shell:** large rounded plates with soft seams, a darker rim, and a thick lip around the head opening, as in the logo.
 - **Colors:** shell `#4DF2F4` to `#0298AE`, rim `#0C969B` to `#046C72`, skin `#D2FCEA` to `#7FD6B2`, eyes and mouth `#1C2030`, blush `#FF9F86`.
