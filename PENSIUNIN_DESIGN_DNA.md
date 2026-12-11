@@ -186,6 +186,10 @@ The actuarial views (method comparison, formulas with KaTeX, commutation table) 
 ### Container Queries for Reused Views
 The actuarial components were laid out for a full-width page; inside the result they size to their box with `@container` and `@3xl:`/`@5xl:` variants instead of viewport breakpoints.
 
+### Search and Sharing
+- The app is one client-rendered page, so everything search engines and link previews need is static in `index.html`: title, description, canonical, Open Graph, `WebApplication` JSON-LD and a `<noscript>` summary. `public/robots.txt` and `public/sitemap.xml` list the one URL (hash routes are not separate pages).
+- `public/og-image.jpg` (1200×630) is the top of `.github/screenshot.jpg`. Remake it when that screenshot changes.
+
 ---
 
 ## 5. ♿ Accessibility DNA

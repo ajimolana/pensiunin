@@ -5,7 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#fafafa" />
     <link rel="icon" type="image/png" href="/favicon.png?v=3" />
-    <title>Pensiunin</title>
+    <title>Pensiunin: Will your pension be enough? Free retirement calculator</title>
+    <meta name="description" content="Find out how much pension you could get each month and what it takes to retire comfortably in Indonesia. A free pension calculator (kalkulator pensiun) by Maulana Raji Shofil Fuadi." />
+    <meta name="author" content="Maulana Raji Shofil Fuadi" />
+    <link rel="canonical" href="https://pensiunin.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pensiunin" />
+    <meta property="og:title" content="Pensiunin: Will your pension be enough?" />
+    <meta property="og:description" content="See your monthly pension and what it takes in about 2 minutes. Free, with real actuarial math and Indonesian life expectancy data." />
+    <meta property="og:url" content="https://pensiunin.vercel.app/" />
+    <meta property="og:image" content="https://pensiunin.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pensiunin result page: a monthly pension for life, the monthly contribution and a check that it is enough" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Pensiunin",
+        "url": "https://pensiunin.vercel.app/",
+        "description": "Find out how much pension you could get each month and what it takes to retire comfortably in Indonesia.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": ["en", "id"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
+        "creator": {
+          "@type": "Person",
+          "name": "Maulana Raji Shofil Fuadi",
+          "url": "https://maulworks.vercel.app",
+          "sameAs": ["https://github.com/ajimolana", "https://linkedin.com/in/maulanaraji/"]
+        }
+      }
+    </script>
     <script>
       // Apply the saved or system theme before first paint, so dark mode does not flash light.
       const t = localStorage.getItem("theme");
@@ -15,6 +48,11 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Pensiunin: will your pension be enough?</h1>
+      <p>See what your pension could look like in about 2 minutes. Pensiunin needs JavaScript to run.</p>
+      <p>Made by <a href="https://maulworks.vercel.app">Maulana Raji Shofil Fuadi</a>.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
