@@ -13,6 +13,7 @@ export const id = {
     themeLight: "Mode terang",
     language: "Bahasa",
     home: "Kembali ke awal",
+    madeBy: "Dibuat oleh",
   },
   errors: {
     valuationNotBeforeRetirement: "Umur sekarang harus di bawah umur pensiun.",

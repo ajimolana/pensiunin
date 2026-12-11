@@ -77,7 +77,7 @@ function App() {
   return (
     <TooltipProvider>
       {/* Decorations may reach past the edges; they never make the page scroll sideways. */}
-      <div className="min-h-svh overflow-x-clip">
+      <div className="flex min-h-svh flex-col overflow-x-clip">
         <div className="app-backdrop" aria-hidden />
         <header className="sticky top-0 z-30 border-b border-transparent bg-background/60 backdrop-blur-md print:hidden">
           <div className="mx-auto flex h-14 max-w-6xl 2xl:max-w-[88rem] items-center justify-between gap-4 px-5">
@@ -97,7 +97,7 @@ function App() {
           </div>
         </header>
 
-        <main>
+        <main className="flex-1">
           {stage === "welcome" && (
             <Welcome
               onStart={() => {
@@ -150,6 +150,16 @@ function App() {
             />
           )}
         </main>
+
+        <footer className="mx-auto max-w-6xl 2xl:max-w-[88rem] px-5 pt-6 pb-10 text-center text-sm text-muted-foreground print:hidden">
+          {t.app.madeBy}{" "}
+          <a
+            href="https://maulworks.vercel.app"
+            className="font-medium text-foreground underline-offset-4 hover:underline focus-visible:underline outline-none"
+          >
+            Maulana Raji Shofil Fuadi
+          </a>
+        </footer>
       </div>
     </TooltipProvider>
   );

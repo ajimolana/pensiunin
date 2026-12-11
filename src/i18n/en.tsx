@@ -11,6 +11,7 @@ export const en: Dict = {
     themeLight: "Light mode",
     language: "Language",
     home: "Back to start",
+    madeBy: "Made by",
   },
   errors: {
     valuationNotBeforeRetirement: "Your current age must be below your retirement age.",

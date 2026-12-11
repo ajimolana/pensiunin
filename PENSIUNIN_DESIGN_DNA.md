@@ -189,6 +189,7 @@ The actuarial components were laid out for a full-width page; inside the result 
 ### Search and Sharing
 - The app is one client-rendered page, so everything search engines and link previews need is static in `index.html`: title, description, canonical, Open Graph, `WebApplication` JSON-LD and a `<noscript>` summary. `public/robots.txt` and `public/sitemap.xml` list the one URL (hash routes are not separate pages).
 - `public/og-image.jpg` (1200×630) is the top of `.github/screenshot.jpg`. Remake it when that screenshot changes.
+- **Credit:** the owner wants every project found by searching their full name. A quiet footer, "Made by" / "Dibuat oleh" Maulana Raji Shofil Fuadi, links to the portfolio (maulworks.vercel.app) on every screen except print. The page is a flex column, so on short screens the footer sits at the bottom of the viewport, not mid-page. The same name is the `author` meta and the JSON-LD `creator`.
 
 ---
 
