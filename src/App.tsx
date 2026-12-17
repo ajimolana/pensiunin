@@ -97,7 +97,7 @@ function App() {
           </div>
         </header>
 
-        <main className="flex-1">
+        <main className={`flex-1 ${stage === "welcome" || (stage === "result" && !(params && computed)) ? "flex flex-col" : ""}`}>
           {stage === "welcome" && (
             <Welcome
               onStart={() => {
@@ -151,11 +151,11 @@ function App() {
           )}
         </main>
 
-        <footer className="mx-auto max-w-6xl 2xl:max-w-[88rem] px-5 pt-6 pb-10 text-center text-sm text-muted-foreground print:hidden">
+        <footer className="mx-auto max-w-6xl 2xl:max-w-[88rem] px-5 pt-6 pb-8 text-center text-xs text-muted-foreground/60 print:hidden">
           {t.app.madeBy}{" "}
           <a
             href="https://maulworks.vercel.app"
-            className="font-medium text-foreground underline-offset-4 hover:underline focus-visible:underline outline-none"
+            className="underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:underline outline-none"
           >
             Maulana Raji Shofil Fuadi
           </a>

@@ -11,7 +11,7 @@ export function Welcome({ onStart, onResume }: { onStart: () => void; onResume: 
   const { t } = useI18n();
   const w = t.welcome;
   return (
-    <div className="mx-auto grid max-w-6xl 2xl:max-w-[88rem] items-center gap-10 px-5 py-10 animate-in fade-in duration-500 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+    <div className="mx-auto grid w-full max-w-6xl 2xl:max-w-[88rem] items-center gap-10 px-5 py-10 animate-in fade-in duration-500 sm:py-16 lg:my-auto lg:grid-cols-[1.1fr_1fr] lg:gap-16">
       <div className="flex flex-col gap-6">
         <h1 className="text-4xl leading-[1.1] font-extrabold tracking-tight text-balance sm:text-5xl">{w.title}</h1>
         <p className="max-w-md text-lg text-pretty text-muted-foreground">{w.text}</p>
