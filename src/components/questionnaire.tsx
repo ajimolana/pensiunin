@@ -85,12 +85,13 @@ export function Questionnaire({ draft, step, onChange, onStep, onFinish, onExit 
   const err = (forField: boolean) => showError && forField;
 
   // Desktop gets a second column with the answers so far, so the wide screen isn't one narrow strip.
+  // Both columns keep their own width and are centred together, so the pair sits in the middle.
   // On desktop the block is centred in the window by one fixed offset sized for the tallest question
   // (38rem), so every question starts at the same height instead of jumping as their heights change.
   // The 57px is the header: h-14 plus its 1px border; leaving the border out made the page scroll by 1px.
   return (
-    <div className="mx-auto grid max-w-6xl 2xl:max-w-[88rem] gap-12 px-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:pt-[max(0px,calc((100svh-57px-38rem)/2))] xl:gap-20">
-    <div className="mx-auto flex min-h-[calc(100svh-57px)] w-full max-w-xl flex-col pt-4 pb-28 sm:pt-8 lg:mx-0 lg:min-h-0 lg:max-w-2xl lg:justify-self-end lg:pb-16">
+    <div className="mx-auto grid max-w-6xl 2xl:max-w-[88rem] gap-12 px-5 lg:grid-cols-[minmax(0,42rem)_22rem] lg:justify-center lg:pt-[max(0px,calc((100svh-57px-38rem)/2))] xl:gap-20">
+    <div className="mx-auto flex min-h-[calc(100svh-57px)] w-full max-w-xl flex-col pt-4 pb-28 sm:pt-8 lg:mx-0 lg:min-h-0 lg:max-w-none lg:pb-16">
       <div className="flex items-center gap-3">
         <Button variant="ghost" size="icon" className="-ml-1.5 size-11 rounded-full" aria-label={q.exit} onClick={onExit}>
           <X aria-hidden />
@@ -402,7 +403,7 @@ export function Questionnaire({ draft, step, onChange, onStep, onFinish, onExit 
 
         {/* Fixed to the bottom on a phone, where the thumb is; inline on larger screens. */}
         <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-background/90 px-5 py-3 backdrop-blur sm:static sm:mt-10 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
-          <div className="mx-auto flex max-w-xl items-center gap-3">
+          <div className="mx-auto flex max-w-xl items-center gap-3 lg:max-w-none">
             {step > 0 && (
               <Button type="button" variant="ghost" size="lg" className="h-12 rounded-full px-4" onClick={() => onStep(step - 1)}>
                 <ArrowLeft aria-hidden />
