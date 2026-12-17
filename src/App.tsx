@@ -74,6 +74,8 @@ function App() {
 
   const showResult = useCallback(() => go("result", 0, true), [go]);
 
+  const onLanding = stage === "welcome" || (stage === "result" && !(params && computed));
+
   return (
     <TooltipProvider>
       {/* Decorations may reach past the edges; they never make the page scroll sideways. */}
@@ -97,7 +99,7 @@ function App() {
           </div>
         </header>
 
-        <main className={`flex-1 ${stage === "welcome" || (stage === "result" && !(params && computed)) ? "flex flex-col" : ""}`}>
+        <main className={`flex-1 ${onLanding ? "flex flex-col" : ""}`}>
           {stage === "welcome" && (
             <Welcome
               onStart={() => {
@@ -151,15 +153,17 @@ function App() {
           )}
         </main>
 
-        <footer className="mx-auto max-w-6xl 2xl:max-w-[88rem] px-5 pt-6 pb-8 text-center text-xs text-muted-foreground/60 print:hidden">
-          {t.app.madeBy}{" "}
-          <a
-            href="https://maulworks.vercel.app"
-            className="hover:underline focus-visible:underline outline-none"
-          >
-            Maulana Raji Shofil Fuadi
-          </a>
-        </footer>
+        {onLanding && (
+          <footer className="mx-auto max-w-6xl 2xl:max-w-[88rem] px-5 pt-6 pb-8 text-center text-xs text-muted-foreground/60 print:hidden">
+            {t.app.madeBy}{" "}
+            <a
+              href="https://maulworks.vercel.app"
+              className="hover:underline focus-visible:underline outline-none"
+            >
+              Maulana Raji Shofil Fuadi
+            </a>
+          </footer>
+        )}
       </div>
     </TooltipProvider>
   );
