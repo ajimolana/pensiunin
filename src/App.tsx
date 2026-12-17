@@ -155,7 +155,7 @@ function App() {
           {t.app.madeBy}{" "}
           <a
             href="https://maulworks.vercel.app"
-            className="underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:underline outline-none"
+            className="underline-offset-4 hover:underline focus-visible:underline outline-none"
           >
             Maulana Raji Shofil Fuadi
           </a>
