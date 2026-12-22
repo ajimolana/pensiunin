@@ -1,6 +1,7 @@
 import { Fragment, Suspense, lazy } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AgeStepper, RateField } from "@/components/form-fields";
@@ -150,6 +151,13 @@ export function DeepDive({
   const { t } = useI18n();
   const d = t.deep;
   const employee = params.situation === "employee";
+  const sections: { value: DeepTab; label: string }[] = [
+    { value: "how", label: d.tabHow },
+    { value: "years", label: d.tabYears },
+    { value: "tune", label: d.tabTune },
+    ...(employee ? [{ value: "actuarial" as const, label: d.tabActuarial }] : []),
+    { value: "faq", label: d.tabFaq },
+  ];
   return (
     <section
       id="detail"
@@ -161,13 +169,29 @@ export function DeepDive({
         <p className="text-sm text-muted-foreground">{d.subtitle}</p>
       </div>
       <Tabs value={tab} onValueChange={(v) => onTab(v as DeepTab)} className="gap-5">
-        {/* One row that scrolls sideways on phones; wrapping spilled the second row outside the pill. */}
-        <TabsList className="w-full justify-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden group-data-horizontal/tabs:h-10">
-          <TabsTrigger value="how" className={TAB}>{d.tabHow}</TabsTrigger>
-          <TabsTrigger value="years" className={TAB}>{d.tabYears}</TabsTrigger>
-          <TabsTrigger value="tune" className={TAB}>{d.tabTune}</TabsTrigger>
-          {employee && <TabsTrigger value="actuarial" className={TAB}>{d.tabActuarial}</TabsTrigger>}
-          <TabsTrigger value="faq" className={TAB}>{d.tabFaq}</TabsTrigger>
+        {/* Phones: a dropdown, one row whatever the number of sections. A sideways-scrolling row hid
+            half the tabs, and a two-column grid left an odd last tab stretched across the width. */}
+        <Select value={tab} onValueChange={(v) => onTab(v as DeepTab)}>
+          <SelectTrigger
+            aria-label={d.title}
+            className="w-full rounded-2xl border-border bg-muted px-4 font-semibold data-[size=default]:h-11 sm:hidden dark:bg-muted dark:hover:bg-muted"
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent position="popper" className="rounded-2xl p-1">
+            {sections.map((s) => (
+              <SelectItem key={s.value} value={s.value} className="rounded-xl py-3 pl-3">
+                {s.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <TabsList className="hidden w-full justify-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden group-data-horizontal/tabs:h-10 sm:flex">
+          {sections.map((s) => (
+            <TabsTrigger key={s.value} value={s.value} className={TAB}>
+              {s.label}
+            </TabsTrigger>
+          ))}
         </TabsList>
         <TabsContent value="how">
           <HowItWorks params={params} result={result} savings={savings} />
@@ -393,9 +417,11 @@ function YearByYear({ params, result, savings }: DeepProps) {
           <TableHeader className="sticky top-0 z-10 bg-card">
             <TableRow>
               <TableHead>{y.age}</TableHead>
-              <TableHead className="text-right">{y.salary}</TableHead>
-              <TableHead className="text-right">{employee ? y.contribEmployee : y.contribSaver}</TableHead>
-              <TableHead className="text-right">{y.fund}</TableHead>
+              <TableHead className="hidden text-right sm:table-cell">{y.salary}</TableHead>
+              <TableHead className="text-right whitespace-normal sm:whitespace-nowrap">
+                {employee ? y.contribEmployee : y.contribSaver}
+              </TableHead>
+              <TableHead className="text-right whitespace-normal sm:whitespace-nowrap">{y.fund}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -403,10 +429,11 @@ function YearByYear({ params, result, savings }: DeepProps) {
               <TableRow key={row.age} className={cn(row.age === x && "bg-brand-soft/60 font-medium", row.age === r && "font-semibold")}>
                 <TableCell className="tabular-nums">
                   {row.age}
-                  {row.age === x && <span className="ml-2 text-xs text-primary">{y.now}</span>}
-                  {row.age === r && <span className="ml-2 text-xs text-primary">{y.retire}</span>}
+                  {/* Under the age on phones, so three columns fit without scrolling sideways. */}
+                  {row.age === x && <span className="block text-xs text-primary sm:ml-2 sm:inline">{y.now}</span>}
+                  {row.age === r && <span className="block text-xs text-primary sm:ml-2 sm:inline">{y.retire}</span>}
                 </TableCell>
-                <TableCell className="text-right tabular-nums">{row.salary === null ? "–" : formatRupiahRound(row.salary)}</TableCell>
+                <TableCell className="hidden text-right tabular-nums sm:table-cell">{row.salary === null ? "–" : formatRupiahRound(row.salary)}</TableCell>
                 <TableCell className="text-right tabular-nums">
                   {row.contribution === null || row.age >= r ? "–" : formatRupiahRound(row.contribution)}
                 </TableCell>
