@@ -10,7 +10,7 @@ export function MethodologyTab() {
     <div className="grid gap-x-10 gap-y-6 @3xl:grid-cols-3">
       {t.methodology.groups.map((group) => (
         <section key={group.title} className="flex min-w-0 flex-col gap-3">
-          <h3 className="font-semibold">{group.title}</h3>
+          <h4 className="font-semibold">{group.title}</h4>
           <dl className="flex flex-col gap-3">
             {group.items.map((item) => (
               <div key={item.title} className="flex flex-col gap-0.5">

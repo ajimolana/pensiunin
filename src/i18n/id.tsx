@@ -419,11 +419,6 @@ export const id = {
       },
     },
   },
-  methods: {
-    ean: "Iuran tetap sejak umur masuk, dibagi rata sepanjang masa kerja.",
-    aan: "Mulai dari manfaat yang sudah terkumpul; sisanya dibagi rata dari umur sekarang.",
-    puc: "Manfaat diakui per tahun masa kerja; iuran mengikuti PVFB.",
-  },
   methodology: {
     groups: [
       {
@@ -472,43 +467,29 @@ export const id = {
     pvfbAt: (x: number) => `Nilai sekarang manfaat di umur ${x}`,
     pvfbNote: (r: number) => `Nilai sekaligus didiskon dengan bunga dan peluang hidup sampai umur ${r}`,
     compareHeading: (x: number) => `Perbandingan metode di umur ${x}`,
-    nc: "Iuran normal per tahun (NC)",
-    al: "Kewajiban aktuaria (AL)",
-    future: (p: { x: number; last: number }) => `Total iuran umur ${p.x} sampai ${p.last}, tanpa bunga`,
-    ncChartTitle: "Iuran normal per umur",
-    ncChartDesc: (x: number) => `Iuran tahunan tiap metode. AAN dimulai di umur valuasi ${x}.`,
-    alChartTitle: "Kewajiban aktuaria per umur",
-    alChartDesc: "Dana yang seharusnya sudah terkumpul pada tiap umur",
-    interpretTitle: "Ringkasan interpretasi",
-    ranked: (a: ReactNode, b: ReactNode, c: ReactNode) => (
-      <>
-        {a}, diikuti {b}, lalu {c}
-      </>
-    ),
+    nc: "Iuran tahunan (NC)",
+    al: "Kewajiban (AL)",
+    future: (p: { x: number; last: number }) => `Total sampai umur ${p.last}, tanpa bunga`,
+    byAge: {
+      label: "Tampilkan",
+      nc: {
+        short: "Iuran",
+        title: "Iuran normal per umur",
+        text: (x: number) => `Iuran tahunan tiap metode. AAN dimulai di umur valuasi ${x}.`,
+      },
+      al: {
+        short: "Kewajiban",
+        title: "Kewajiban aktuaria per umur",
+        text: () => "Dana yang seharusnya sudah terkumpul di tiap umur.",
+      },
+    },
     pattern: (p: { ean: string; aan: string; x: number; pucFrom: string; pucTo: string }) => (
       <>
-        <span className="font-medium">Pola iuran.</span> Iuran <strong>EAN</strong> tetap {p.ean} per tahun sejak
-        umur masuk. Iuran <strong>AAN</strong> tetap {p.aan} per tahun mulai umur {p.x}. Iuran <strong>PUC</strong>{" "}
-        naik dari {p.pucFrom} menjadi {p.pucTo} menjelang pensiun.
+        Iuran <strong>EAN</strong> tetap {p.ean} per tahun sejak umur masuk, <strong>AAN</strong> tetap {p.aan} per
+        tahun mulai umur {p.x}, dan <strong>PUC</strong> naik dari {p.pucFrom} menjadi {p.pucTo} menjelang pensiun.
       </>
     ),
-    alNow: (x: number, ranked: ReactNode) => (
-      <>
-        <span className="font-medium">Kewajiban saat ini (umur {x}).</span> Terbesar: {ranked}. Kewajiban AAN sama
-        dengan PUC karena AAN memulai dari manfaat yang sudah terkumpul.
-      </>
-    ),
-    ncNow: (x: number, ranked: ReactNode) => (
-      <>
-        <span className="font-medium">Iuran saat ini (umur {x}).</span> Terendah: {ranked}.
-      </>
-    ),
-    futureTotal: (ranked: ReactNode) => (
-      <>
-        <span className="font-medium">Total iuran sampai pensiun.</span> Terendah: {ranked}. Semua metode mencapai dana
-        yang sama di umur pensiun; yang berbeda adalah kapan iurannya dibayar.
-      </>
-    ),
+    sameFund: "Semua metode mencapai dana yang sama di umur pensiun; yang berbeda hanya kapan iurannya dibayar.",
     tableTitle: "Tabel rinci per umur",
     tableDesc: (p: { e: number; last: number; x: number }) =>
       `Nilai aktuaria dari umur masuk (${p.e}) sampai ${p.last}. Baris umur valuasi (${p.x}) ditandai.`,

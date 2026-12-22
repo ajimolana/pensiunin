@@ -416,11 +416,6 @@ export const en: Dict = {
       },
     },
   },
-  methods: {
-    ean: "Level contributions from the entry age, spread evenly over the working life.",
-    aan: "Starts from the benefit already earned; the rest is spread evenly from today.",
-    puc: "Benefit is earned year by year of service; contributions follow the PVFB.",
-  },
   methodology: {
     groups: [
       {
@@ -468,43 +463,29 @@ export const en: Dict = {
     pvfbAt: (x: number) => `Present value of benefits at age ${x}`,
     pvfbNote: (r: number) => `That money, discounted for interest and survival to age ${r}`,
     compareHeading: (x: number) => `Methods compared at age ${x}`,
-    nc: "Normal cost per year (NC)",
-    al: "Actuarial liability (AL)",
-    future: (p: { x: number; last: number }) => `Total contributions, age ${p.x} to ${p.last}, without interest`,
-    ncChartTitle: "Normal cost by age",
-    ncChartDesc: (x: number) => `Yearly contribution under each method. AAN starts at the valuation age ${x}.`,
-    alChartTitle: "Actuarial liability by age",
-    alChartDesc: "The fund that should be in place at each age",
-    interpretTitle: "What this shows",
-    ranked: (a: ReactNode, b: ReactNode, c: ReactNode) => (
-      <>
-        {a}, then {b}, then {c}
-      </>
-    ),
+    nc: "Yearly cost (NC)",
+    al: "Liability (AL)",
+    future: (p: { x: number; last: number }) => `Total to age ${p.last}, without interest`,
+    byAge: {
+      label: "Show",
+      nc: {
+        short: "Contribution",
+        title: "Normal cost by age",
+        text: (x: number) => `Yearly contribution under each method. AAN starts at the valuation age ${x}.`,
+      },
+      al: {
+        short: "Liability",
+        title: "Actuarial liability by age",
+        text: () => "The fund that should be in place at each age.",
+      },
+    },
     pattern: (p: { ean: string; aan: string; x: number; pucFrom: string; pucTo: string }) => (
       <>
-        <span className="font-medium">Contribution pattern.</span> The <strong>EAN</strong> contribution is a level{" "}
-        {p.ean} a year from the entry age. The <strong>AAN</strong> contribution is a level {p.aan} a year from age{" "}
-        {p.x}. The <strong>PUC</strong> contribution rises from {p.pucFrom} to {p.pucTo} near retirement.
+        The <strong>EAN</strong> contribution is a level {p.ean} a year from the entry age, <strong>AAN</strong> a level{" "}
+        {p.aan} a year from age {p.x}, and <strong>PUC</strong> rises from {p.pucFrom} to {p.pucTo} near retirement.
       </>
     ),
-    alNow: (x: number, ranked: ReactNode) => (
-      <>
-        <span className="font-medium">Liability now (age {x}).</span> Largest: {ranked}. The AAN liability equals PUC
-        because AAN starts from the benefit already earned.
-      </>
-    ),
-    ncNow: (x: number, ranked: ReactNode) => (
-      <>
-        <span className="font-medium">Contribution now (age {x}).</span> Lowest: {ranked}.
-      </>
-    ),
-    futureTotal: (ranked: ReactNode) => (
-      <>
-        <span className="font-medium">Total contributions to retirement.</span> Lowest: {ranked}. Every method reaches
-        the same fund at retirement; they differ in when the contributions are paid.
-      </>
-    ),
+    sameFund: "Every method reaches the same fund at retirement; they differ only in when the contributions are paid.",
     tableTitle: "Year-by-year table",
     tableDesc: (p: { e: number; last: number; x: number }) =>
       `Actuarial values from the entry age (${p.e}) to ${p.last}. The valuation age (${p.x}) is highlighted.`,
