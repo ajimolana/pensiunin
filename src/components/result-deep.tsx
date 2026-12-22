@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 const SummaryTab = lazy(() => import("@/components/summary-tab").then((m) => ({ default: m.SummaryTab })));
 const FormulaTab = lazy(() => import("@/components/formula-tab").then((m) => ({ default: m.FormulaTab })));
 const CommutationTab = lazy(() => import("@/components/commutation-tab").then((m) => ({ default: m.CommutationTab })));
+const MethodologyTab = lazy(() => import("@/components/methodology-tab").then((m) => ({ default: m.MethodologyTab })));
 
 /**
  * The two levers everyone understands: when to retire and how hopeful to be. The rates behind a
@@ -421,33 +422,35 @@ function YearByYear({ params, result, savings }: DeepProps) {
 
 function Actuarial({ result }: { result: ValuationResult }) {
   const { t } = useI18n();
+  const a = t.deep.actuarial;
   const fallback = <div className="h-96 animate-pulse rounded-xl bg-muted" aria-label={t.app.loading} />;
+  // One section open at a time, all closed at first: the reader sees four titles with a line each
+  // and picks one, instead of a tab row that opens straight into the longest view.
+  const sections = [
+    { id: "methods", view: <SummaryTab result={result} /> },
+    { id: "formula", view: <FormulaTab result={result} /> },
+    { id: "commutation", view: <CommutationTab result={result} /> },
+    { id: "methodology", view: <MethodologyTab /> },
+  ] as const;
   return (
     // A container query context: these views were laid out for a full-width page, so they size to this box instead.
-    <div className="@container flex flex-col gap-5">
-      <p className="px-2 text-sm text-pretty text-muted-foreground sm:px-0">{t.deep.actuarial.intro}</p>
-      <Tabs defaultValue="methods" className="gap-5">
-        <TabsList variant="line" className="w-full justify-start overflow-x-auto">
-          <TabsTrigger value="methods">{t.detail.compareTab}</TabsTrigger>
-          <TabsTrigger value="formula">{t.detail.formulaTab}</TabsTrigger>
-          <TabsTrigger value="commutation">{t.detail.commutationTab}</TabsTrigger>
-        </TabsList>
-        <TabsContent value="methods">
-          <Suspense fallback={fallback}>
-            <SummaryTab result={result} />
-          </Suspense>
-        </TabsContent>
-        <TabsContent value="formula">
-          <Suspense fallback={fallback}>
-            <FormulaTab result={result} />
-          </Suspense>
-        </TabsContent>
-        <TabsContent value="commutation">
-          <Suspense fallback={fallback}>
-            <CommutationTab result={result} />
-          </Suspense>
-        </TabsContent>
-      </Tabs>
+    <div className="@container flex flex-col gap-3">
+      <p className="px-2 text-sm text-pretty text-muted-foreground sm:px-0">{a.intro}</p>
+      <Accordion type="single" collapsible className="px-2 sm:px-0">
+        {sections.map(({ id, view }) => (
+          <AccordionItem key={id} value={id}>
+            <AccordionTrigger className="items-center py-4 hover:no-underline">
+              <span className="flex flex-col gap-0.5">
+                <span className="text-base font-semibold">{a.sections[id].title}</span>
+                <span className="font-normal text-pretty text-muted-foreground">{a.sections[id].text}</span>
+              </span>
+            </AccordionTrigger>
+            <AccordionContent className="h-auto pt-2 pb-6">
+              <Suspense fallback={fallback}>{view}</Suspense>
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
     </div>
   );
 }

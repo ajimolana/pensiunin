@@ -407,7 +407,16 @@ export const id = {
     },
     actuarial: {
       intro:
-        "Untuk yang ingin tahu lebih dalam: tiga metode pendanaan yang dipakai aktuaris (EAN, AAN, PUC), rumus lengkapnya, dan tabel komutasi TMI 2023. Angka di halaman ini memakai metode EAN.",
+        "Hitungan lengkap ala aktuaris dengan tiga metode pendanaan: EAN, AAN dan PUC. Angka di halaman ini memakai EAN.",
+      sections: {
+        methods: {
+          title: "Perbandingan metode",
+          text: "Iuran dan kewajiban tiap metode di umurmu, dengan grafik dan tabel per tahun.",
+        },
+        formula: { title: "Formula", text: "Setiap langkah hitung sebagai rumus, dengan angkamu sendiri." },
+        commutation: { title: "Tabel komutasi", text: "Peluang hidup TMI 2023 dan nilai komutasinya untuk setiap umur." },
+        methodology: { title: "Metodologi", text: "Pilihan model di balik angka ini, dan apa yang tidak dihitung." },
+      },
     },
   },
   methods: {
@@ -415,10 +424,44 @@ export const id = {
     aan: "Mulai dari manfaat yang sudah terkumpul; sisanya dibagi rata dari umur sekarang.",
     puc: "Manfaat diakui per tahun masa kerja; iuran mengikuti PVFB.",
   },
+  methodology: {
+    groups: [
+      {
+        title: "Dasar hitungan",
+        items: [
+          { title: "Mortalita dan bunga", text: "TMI 2023 sesuai jenis kelamin. Satu suku bunga untuk masa kerja dan masa pensiun." },
+          {
+            title: "Manfaat pensiun",
+            text: "Persentase manfaat × masa kerja × gaji setahun sebelum pensiun, dibayar bulanan di muka seumur hidup tanpa kenaikan.",
+          },
+          { title: "Anuitas bulanan", text: "Pendekatan Woolhouse: äᵣ⁽¹²⁾ ≈ Nᵣ/Dᵣ − 11/24." },
+        ],
+      },
+      {
+        title: "Metode pendanaan",
+        items: [
+          { title: "EAN", text: "Iuran sama besar dalam rupiah tiap tahun, bukan persentase tetap dari gaji." },
+          { title: "PUC", text: "Manfaat proyeksi dari gaji akhir, diakui sebanding masa kerja." },
+          { title: "AAN", text: "Kewajiban awal di umur valuasi memakai PUC; sisanya dibagi rata dalam rupiah sampai pensiun." },
+        ],
+      },
+      {
+        title: "Batasan",
+        items: [
+          {
+            title: "Angka di halaman ini",
+            text: "Iuran bulanan adalah iuran normal EAN dibagi 12. Nominal hari ini memakai inflasi 3% per tahun. Ukuran cukup: 70% gaji terakhir.",
+          },
+          { title: "Tidak dihitung", text: "Keluar kerja, cacat, manfaat meninggal sebelum pensiun, kenaikan pensiun, biaya dan pajak." },
+          {
+            title: "Pengujian",
+            text: "Tabel komutasi, manfaat, EAN dan PUC dicocokkan otomatis dengan danapensiun, aplikasi skripsi asal mesin hitung ini.",
+          },
+        ],
+      },
+    ],
+  },
   detail: {
-    compareTab: "Perbandingan metode",
-    formulaTab: "Formula",
-    commutationTab: "Tabel komutasi",
     sameAgeNote: (x: number) =>
       `Program dimulai di umur sekarang (${x}), jadi ketiga metode belum punya kewajiban aktuaria dan AAN sama dengan EAN. Perbedaan metode terlihat jika umur mulai ikut program lebih kecil dari umur sekarang.`,
     benefitYear: "Manfaat pensiun per tahun",

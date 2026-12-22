@@ -404,7 +404,16 @@ export const en: Dict = {
     },
     actuarial: {
       intro:
-        "For the curious: the three funding methods actuaries use (EAN, AAN, PUC), the full formulas, and the TMI 2023 commutation table. The numbers on this page use the EAN method.",
+        "The full actuarial working, with three funding methods: EAN, AAN and PUC. The numbers on this page use EAN.",
+      sections: {
+        methods: {
+          title: "Method comparison",
+          text: "Each method's contribution and liability at your age, with charts and a year-by-year table.",
+        },
+        formula: { title: "Formulas", text: "Every step as a formula, with your own numbers." },
+        commutation: { title: "Commutation table", text: "TMI 2023 survival and the commutation values for every age." },
+        methodology: { title: "Methodology", text: "The modelling choices behind these numbers, and what is left out." },
+      },
     },
   },
   methods: {
@@ -412,10 +421,44 @@ export const en: Dict = {
     aan: "Starts from the benefit already earned; the rest is spread evenly from today.",
     puc: "Benefit is earned year by year of service; contributions follow the PVFB.",
   },
+  methodology: {
+    groups: [
+      {
+        title: "Basis",
+        items: [
+          { title: "Mortality and interest", text: "TMI 2023 by sex. One interest rate before and after retirement." },
+          {
+            title: "Pension benefit",
+            text: "Accrual rate × years of service × salary in the year before retirement, paid monthly in advance for life with no increases.",
+          },
+          { title: "Monthly annuity", text: "Woolhouse's approximation: äᵣ⁽¹²⁾ ≈ Nᵣ/Dᵣ − 11/24." },
+        ],
+      },
+      {
+        title: "Funding methods",
+        items: [
+          { title: "EAN", text: "The same rupiah contribution every year, not a level percent of salary." },
+          { title: "PUC", text: "The projected benefit from the final salary, earned in proportion to service." },
+          { title: "AAN", text: "The initial liability at the valuation age is the PUC one; the rest is spread in level rupiah to retirement." },
+        ],
+      },
+      {
+        title: "Limits",
+        items: [
+          {
+            title: "The numbers on this page",
+            text: "The monthly contribution is the EAN normal cost divided by 12. Today's money uses 3% inflation a year. Enough means 70% of the last salary.",
+          },
+          { title: "Not modelled", text: "Leaving the job, disability, a death benefit before retirement, pension increases, fees and tax." },
+          {
+            title: "Testing",
+            text: "The commutation table, the benefit, EAN and PUC are checked automatically against danapensiun, the thesis app this engine comes from.",
+          },
+        ],
+      },
+    ],
+  },
   detail: {
-    compareTab: "Method comparison",
-    formulaTab: "Formulas",
-    commutationTab: "Commutation table",
     sameAgeNote: (x: number) =>
       `The plan starts at the current age (${x}), so no method has an actuarial liability yet and AAN equals EAN. The methods differ when the joining age is below the current age.`,
     benefitYear: "Yearly pension benefit",
