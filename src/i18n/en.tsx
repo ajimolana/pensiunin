@@ -182,7 +182,6 @@ export const en: Dict = {
   },
   story: {
     hello: (name: string) => (name ? `Your pension outlook, ${name}` : "Your pension outlook"),
-    intro: "Based on your answers. The main figures are in today's money, so they're easy to picture.",
     receive: (r: number) => `From age ${r}, you'll receive about`,
     forLife: "every month, for life",
     untilAge: (age: number) => `every month, until age ${age}`,
@@ -256,6 +255,7 @@ export const en: Dict = {
     },
     lower: (amount: string) => `Lower the goal to ${amount}`,
     tryTarget: "Try this goal",
+    tryShort: "Try",
     tryAge: (age: number) => `Try age ${age}`,
     print: {
       fileName: (name: string) => (name ? `Retirement summary ${name}` : "Retirement summary"),
@@ -335,6 +335,7 @@ export const en: Dict = {
     },
     tabActuarial: "Actuarial details",
     tabFaq: "FAQ",
+    choose: "Choose a section",
     how: {
       intro: "These are the steps we use, with your own numbers.",
       salary: {

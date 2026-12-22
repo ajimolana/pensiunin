@@ -147,7 +147,7 @@ export function DeepDive({
   tab,
   onTab,
   onChange,
-}: DeepProps & { tab: DeepTab; onTab: (tab: DeepTab) => void; onChange: (next: Params) => void }) {
+}: DeepProps & { tab: DeepTab | null; onTab: (tab: DeepTab) => void; onChange: (next: Params) => void }) {
   const { t } = useI18n();
   const d = t.deep;
   const employee = params.situation === "employee";
@@ -168,15 +168,16 @@ export function DeepDive({
         <h2 className="font-semibold">{d.title}</h2>
         <p className="text-sm text-muted-foreground">{d.subtitle}</p>
       </div>
-      <Tabs value={tab} onValueChange={(v) => onTab(v as DeepTab)} className="gap-5">
+      {/* No section chosen yet (phones start closed): neither control shows a value and no panel opens. */}
+      <Tabs value={tab ?? ""} onValueChange={(v) => onTab(v as DeepTab)} className="gap-5">
         {/* Phones: a dropdown, one row whatever the number of sections. A sideways-scrolling row hid
             half the tabs, and a two-column grid left an odd last tab stretched across the width. */}
-        <Select value={tab} onValueChange={(v) => onTab(v as DeepTab)}>
+        <Select value={tab ?? ""} onValueChange={(v) => onTab(v as DeepTab)}>
           <SelectTrigger
             aria-label={d.title}
             className="w-full rounded-2xl border-border bg-muted px-4 font-semibold data-[size=default]:h-11 sm:hidden dark:bg-muted dark:hover:bg-muted"
           >
-            <SelectValue />
+            <SelectValue placeholder={d.choose} />
           </SelectTrigger>
           <SelectContent position="popper" className="rounded-2xl p-1">
             {sections.map((s) => (

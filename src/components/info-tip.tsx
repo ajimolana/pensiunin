@@ -14,7 +14,7 @@ export function InfoTip({ label, bare, children }: { label: string; bare?: boole
       >
         <CircleHelp className="size-3.5" aria-hidden />
       </PopoverTrigger>
-      <PopoverContent className="w-72 text-sm leading-relaxed" side="top">
+      <PopoverContent className="w-72 text-sm leading-relaxed" side="top" collisionPadding={12}>
         {!bare && <p className="mb-1 font-medium">{label}</p>}
         <div className="text-muted-foreground">{children}</div>
       </PopoverContent>

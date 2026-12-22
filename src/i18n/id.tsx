@@ -184,7 +184,6 @@ export const id = {
   },
   story: {
     hello: (name: string) => (name ? `Gambaran pensiunmu, ${name}` : "Gambaran pensiunmu"),
-    intro: "Dihitung dari jawabanmu. Angka utamanya memakai nilai uang hari ini supaya gampang dibayangkan.",
     receive: (r: number) => `Mulai umur ${r}, kamu akan menerima sekitar`,
     forLife: "tiap bulan, seumur hidup",
     untilAge: (age: number) => `tiap bulan, sampai umur ${age}`,
@@ -259,6 +258,7 @@ export const id = {
     },
     lower: (amount: string) => `Turunkan target jadi ${amount}`,
     tryTarget: "Coba target ini",
+    tryShort: "Coba",
     tryAge: (age: number) => `Coba umur ${age}`,
     print: {
       fileName: (name: string) => (name ? `Ringkasan pensiun ${name}` : "Ringkasan pensiun"),
@@ -338,6 +338,7 @@ export const id = {
     },
     tabActuarial: "Detail aktuaria",
     tabFaq: "Tanya jawab",
+    choose: "Pilih bagian",
     how: {
       intro: "Ini langkah-langkah hitungannya, dengan angkamu sendiri.",
       salary: {

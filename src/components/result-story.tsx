@@ -15,6 +15,9 @@ import { computePlan, payoutAge, savingsPension, toToday } from "@/lib/plan";
 import { glow, type GlowColor } from "@/lib/glow";
 import { cn } from "@/lib/utils";
 
+/** The `sm` breakpoint, where the detail switches from a dropdown to a tab row. */
+const WIDE = "(min-width: 40rem)";
+
 /** For "in 2051 the amount will read…"; read once, so a render never changes it. */
 const TODAY = new Date();
 const THIS_YEAR = TODAY.getFullYear();
@@ -143,6 +146,9 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
   const hasWays = gapMonthly > 0 || lower !== null || later !== null;
 
   const lifeAge = Math.round(lifeExpectancyAge(result, r));
+  const longText = employee
+    ? s.howLong({ age: lifeAge, years: lifeAge - r })
+    : s.howLongSaver({ payout: payoutAge(r), age: lifeAge });
   const path = useMemo(() => lifetimePath(params, result, savings), [params, result, savings]);
   // The dashed "needed" line: the plan's fund scaled to the 70% goal, less what own savings already pay,
   // so the gap between the lines is the verdict's shortfall. A saver's fund is sized to their own goal.
@@ -175,7 +181,15 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
   const madeOn = new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-US", { day: "numeric", month: "long", year: "numeric" }).format(TODAY);
 
   // The What-if card keeps only the simple levers; its "set it yourself" link opens Tune below.
-  const [tab, setTab] = useState<DeepTab>("how");
+  // Phones start with no section open: the detail is depth on request, and "Step by step" open by
+  // default added a screen of scrolling. From `sm` the tab row always shows one.
+  const [tab, setTab] = useState<DeepTab | null>(() => (matchMedia(WIDE).matches ? "how" : null));
+  useEffect(() => {
+    const wide = matchMedia(WIDE);
+    const open = () => wide.matches && setTab((current) => current ?? "how");
+    wide.addEventListener("change", open);
+    return () => wide.removeEventListener("change", open);
+  }, []);
   const openTune = () => {
     setTab("tune");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -190,7 +204,6 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
           <h1 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
             {s.hello(params.name.trim())}
           </h1>
-          <p className="text-muted-foreground">{s.intro}</p>
         </div>
         {/* A "Save as PDF" button (window.print()) is parked until the paper layout is ready; Ctrl+P already
             uses the print layout below. */}
@@ -221,7 +234,17 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
             </p>
             <p className="mt-1 font-medium text-primary">
               {employee ? s.forLife : s.untilAge(payoutAge(r))}
-              <span className="font-normal text-muted-foreground">, {s.todayNote}</span>
+              <span className="font-normal text-muted-foreground">, {s.todayNote}</span>{" "}
+              {/* What "today's money" and "how long" mean, on request: as two paragraphs at the card's foot
+                  they added a screen's worth of reading on a phone. Paper keeps them (below). */}
+              <span className="inline-flex align-middle print:hidden">
+                <InfoTip label={s.todayNote} bare>
+                  <span className="flex flex-col gap-2">
+                    <span>{s.same.text}</span>
+                    <span>{longText}</span>
+                  </span>
+                </InfoTip>
+              </span>
             </p>
             {/* The same money in two years' rupiah, side by side: a "today's money" label alone didn't tell
                 lay readers that the figure they'll actually see is bigger. */}
@@ -257,9 +280,9 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t pt-6 text-sm text-pretty text-muted-foreground">
+        <div className="hidden flex-col gap-2 border-t pt-6 text-sm text-pretty text-muted-foreground print:flex">
           <p>{s.same.text}</p>
-          <p>{employee ? s.howLong({ age: lifeAge, years: lifeAge - r }) : s.howLongSaver({ payout: payoutAge(r), age: lifeAge })}</p>
+          <p>{longText}</p>
         </div>
       </section>
 
@@ -357,43 +380,26 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
         {hasWays && (
           <div className="flex flex-col gap-3">
             <p className="text-sm font-medium">{s.ways[employee ? "employee" : "saver"]}</p>
-            {/* Both read the same: a title and what it does. Only the one that changes the plan has a button;
-                boxes around both made the plain advice look tappable. */}
-            <ul className="grid gap-5 md:auto-cols-fr md:grid-flow-col md:gap-10">
+            {/* A plain list, one row per way, with a quiet "Try …" link at the right of each row, in the same
+                place on every width. Side-by-side columns put the buttons in different places, and outlined
+                buttons read as something the visitor had to do. Plain advice (save more) has no link. */}
+            <ul className="flex flex-col divide-y border-y">
               {gapMonthly > 0 && (
-                <li className="flex flex-col gap-1 text-sm">
-                  <p className="font-semibold">{s.gap.title(formatRupiahApprox(gapMonthly))}</p>
-                  <p className="text-pretty text-muted-foreground">{s.gap.text}</p>
-                </li>
+                <Way title={s.gap.title(formatRupiahApprox(gapMonthly))} text={s.gap.text} />
               )}
               {lower && (
-                <li className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm">
-                  <div className="flex flex-col gap-1">
-                    <p className="font-semibold">
-                      {s.lower(formatRupiahApprox(lower.amount))}
-                      {params.targetMode === "monthly" && ` ${t.units.perMonth}`}
-                    </p>
-                    <p className="text-pretty text-muted-foreground">{s.laterSaver(pct(lower.share, 1))}</p>
-                  </div>
-                  <Button variant="outline" className="h-11 shrink-0 rounded-full px-5 print:hidden" onClick={() => onChange(lower.next)}>
-                    {s.tryTarget}
-                    <ArrowRight aria-hidden />
-                  </Button>
-                </li>
+                <Way
+                  title={`${s.lower(formatRupiahApprox(lower.amount))}${params.targetMode === "monthly" ? ` ${t.units.perMonth}` : ""}`}
+                  text={s.laterSaver(pct(lower.share, 1))}
+                  action={{ label: s.tryTarget, onClick: () => onChange(lower.next) }}
+                />
               )}
               {later && (
-                <li className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm md:not-first:border-l md:not-first:pl-10">
-                  <div className="flex flex-col gap-1">
-                    <p className="font-semibold">{s.later({ years: later.age - r, age: later.age })}</p>
-                    <p className="text-pretty text-muted-foreground">
-                      {employee ? s.laterEmployee(pct(later.share)) : s.laterSaver(pct(later.share, 1))}
-                    </p>
-                  </div>
-                  <Button variant="outline" className="h-11 shrink-0 rounded-full px-5 print:hidden" onClick={() => onChange({ ...params, retirementAge: later.age })}>
-                    {s.tryAge(later.age)}
-                    <ArrowRight aria-hidden />
-                  </Button>
-                </li>
+                <Way
+                  title={s.later({ years: later.age - r, age: later.age })}
+                  text={employee ? s.laterEmployee(pct(later.share)) : s.laterSaver(pct(later.share, 1))}
+                  action={{ label: s.tryAge(later.age), onClick: () => onChange({ ...params, retirementAge: later.age }) }}
+                />
               )}
             </ul>
           </div>
@@ -452,6 +458,34 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
         </p>
       </footer>
     </div>
+  );
+}
+
+/**
+ * One way to close the gap: what to do and what it changes, with a quiet link when it can be tried
+ * here. Phones show just "Try" (the row's title already says what), so the text keeps its width.
+ */
+function Way({ title, text, action }: { title: string; text: string; action?: { label: string; onClick: () => void } }) {
+  const { t } = useI18n();
+  return (
+    <li className="flex items-center justify-between gap-4 py-3 text-sm">
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <p className="font-semibold">{title}</p>
+        <p className="text-pretty text-muted-foreground">{text}</p>
+      </div>
+      {action && (
+        <Button
+          variant="ghost"
+          aria-label={action.label}
+          className="-mr-3 h-11 shrink-0 rounded-full px-3 font-medium text-primary hover:text-primary print:hidden"
+          onClick={action.onClick}
+        >
+          <span className="md:hidden">{t.story.tryShort}</span>
+          <span className="hidden md:inline">{action.label}</span>
+          <ArrowRight aria-hidden />
+        </Button>
+      )}
+    </li>
   );
 }
 
