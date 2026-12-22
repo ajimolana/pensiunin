@@ -211,26 +211,22 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
             uses the print layout below. */}
       </header>
 
-      {/* 1. The answer, both halves side by side: what you'll get, and what it takes each month. The
-          supporting figures sit in one row underneath instead of in floating boxes. */}
+      {/* 1. The answer, stacked at every width: what you'll get, then what it takes each month. Side by side
+          on wide screens left the card mostly empty above and below, since it is as tall as the plan card. */}
       <section className="hero-surface surface-glow top-line @container relative flex flex-col justify-center gap-8 overflow-hidden rounded-3xl border p-5 sm:p-8 lg:col-start-1 xl:gap-10">
-        {/* The mascot, faded, as a quiet mark in the corner. On a wide hero the content is centred in a card
-            as tall as the plan card, so the corner stays clear of "What it takes". */}
+        {/* The mascot, faded, as a quiet mark in the top-right corner, clear of the left-aligned figures. */}
         <img
           src={`${import.meta.env.BASE_URL}logo.png`}
           alt=""
           aria-hidden
           className="pointer-events-none absolute -top-4 -right-8 size-40 opacity-15"
         />
-        {/* Side by side only when the hero itself is wide (a container query, not the screen width): on a
-            laptop the hero shares its row with the plan card, and a screen breakpoint squeezed "What it takes"
-            into a sliver. */}
-        <div className="grid gap-8 @[42rem]:grid-cols-2 @[42rem]:gap-10">
+        <div className="grid gap-8">
           <div className="flex flex-col">
             <p className="font-medium text-muted-foreground">{s.receive(r)}</p>
             <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
               {/* Sized to the hero's width, and never split between "Rp" and the digits. */}
-              <span className="figure-gradient text-4xl font-extrabold tracking-tight whitespace-nowrap tabular-nums @sm:text-5xl @[42rem]:text-4xl @4xl:text-5xl">
+              <span className="figure-gradient text-4xl font-extrabold tracking-tight whitespace-nowrap tabular-nums @sm:text-5xl">
                 {formatRupiahApprox(todayMoney)}
               </span>
               <span className="text-lg font-medium whitespace-nowrap text-muted-foreground">{t.units.perMonth}</span>
@@ -264,8 +260,8 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
             </div>
           </div>
 
-          {/* 2. What it takes: the second half, smaller, divided by a line (above it when stacked, beside it when wide). */}
-          <div className="flex flex-col border-t pt-8 @[42rem]:border-t-0 @[42rem]:border-l @[42rem]:pt-0 @[42rem]:pl-10">
+          {/* 2. What it takes: the second half, smaller, under a dividing line. */}
+          <div className="flex flex-col border-t pt-8">
             <p className="flex items-center gap-2 font-medium text-muted-foreground">
               <HandCoins className="size-4 text-primary" aria-hidden />
               {employee ? s.takesTitleEmployee : s.takesTitle}
