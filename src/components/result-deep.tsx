@@ -105,7 +105,8 @@ export function WhatIf({
         {/* Hidden where each stacked row already shows its rates; own numbers have no row, so they stay. */}
         <p className={cn("text-xs text-muted-foreground", params.preset && "lg:max-2xl:hidden")}>
           {/* One short line each, so the card keeps its height when the scenario changes. */}
-          <span className="block">{params.preset ? t.presets[params.preset].blurb : `${d.custom}.`}</span>
+          {/* The blurb is hidden on phones: the switch already names the scenario, and the rates say the rest. */}
+          <span className={params.preset ? "hidden sm:block" : "block"}>{params.preset ? t.presets[params.preset].blurb : `${d.custom}.`}</span>
           {t.story.assumptionsLine({
             rate: `${formatNumber(params.interestPct, 1)}%`,
             salary: `${formatNumber(params.salaryIncreasePct, 1)}%`,

@@ -202,10 +202,9 @@ export const id = {
     takesTitleEmployee: "Iuran ke dana pensiun",
     employeeTakes: (share: string) =>
       `Uang yang masuk ke dana pensiun kantormu tiap bulan (sekitar ${share} gajimu). Kantor yang membayarnya, kadang sebagian dipotong dari gajimu.`,
-    saverTakes: (p: { share: string; years: number }) =>
-      `Sisihkan sebanyak ini tiap bulan (≈${p.share} gajimu) selama ${p.years} tahun ke depan.`,
-    saverTakesRising: (p: { share: string; growth: string; years: number }) =>
-      `Sisihkan sebanyak ini tiap bulan di tahun ini (≈${p.share} gajimu). Naikkan ${p.growth} setiap tahun seiring kenaikan gaji, selama ${p.years} tahun ke depan.`,
+    saverTakes: (years: number) => `Sisihkan sebanyak ini tiap bulan selama ${years} tahun ke depan.`,
+    saverTakesRising: (p: { growth: string; years: number }) =>
+      `Sisihkan sebanyak ini tiap bulan di tahun ini, lalu naikkan ${p.growth} setiap tahun seiring kenaikan gaji, selama ${p.years} tahun ke depan.`,
     joinLater: (p: { age: number; years: number }) => `Mulai umur ${p.age}, saat kamu ikut program ${p.years} tahun lagi.`,
     alreadyEnough: "Tabunganmu sekarang sudah cukup untuk target ini, asal dibiarkan berkembang sampai pensiun. Setoran tambahan jadi dana cadangan.",
     checkTitle: "Cukup atau belum?",
@@ -242,13 +241,13 @@ export const id = {
     verdict: {
       employee: {
         good: { label: "Pensiunmu sudah cukup", text: "Biasanya disarankan sekitar 70% dari gaji terakhir supaya gaya hidup tetap terjaga. Kamu sudah mencapainya." },
-        ok: { label: "Pensiunmu hampir cukup", text: "Masih di bawah 70% yang biasa disarankan. Menabung sedikit tambahan bisa menutup kekurangannya." },
-        low: { label: "Pensiunmu belum cukup", text: "Masih jauh di bawah 70% yang biasa disarankan. Menabung tambahan mulai sekarang akan sangat membantu." },
+        ok: { label: "Pensiunmu hampir cukup", text: "Masih di bawah 70% yang biasa disarankan." },
+        low: { label: "Pensiunmu belum cukup", text: "Masih jauh di bawah 70% yang biasa disarankan." },
       },
       saver: {
         good: { label: "Setoranmu masih ringan", text: "Di bawah 15% dari gaji, ini kebiasaan menabung yang sehat." },
-        ok: { label: "Setoranmu perlu komitmen", text: "Jumlahnya lumayan besar. Mulai lebih awal atau pensiun sedikit lebih lambat bisa memperkecilnya." },
-        low: { label: "Setoranmu cukup berat", text: "Ini bagian yang besar dari gajimu. Coba pensiun lebih lambat, turunkan target, atau mulai dari yang kamu mampu lalu naikkan pelan-pelan." },
+        ok: { label: "Setoranmu perlu komitmen", text: "Jumlahnya lumayan besar." },
+        low: { label: "Setoranmu cukup berat", text: "Ini bagian yang besar dari gajimu. Bisa juga mulai dari yang kamu mampu, lalu naikkan pelan-pelan." },
       },
     },
     gap: {

@@ -278,8 +278,8 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
                 ? (e > x ? `${s.joinLater({ age: e, years: e - x })} ` : "") + s.employeeTakes(pct(burden, 1))
                 : monthlyContribution > 0
                   ? savings.depositGrowth > 0
-                    ? s.saverTakesRising({ share: pct(burden, 1), growth: formatPercent(savings.depositGrowth), years: r - x })
-                    : s.saverTakes({ share: pct(burden, 1), years: r - x })
+                    ? s.saverTakesRising({ growth: formatPercent(savings.depositGrowth), years: r - x })
+                    : s.saverTakes(r - x)
                   : s.alreadyEnough}
             </p>
           </div>

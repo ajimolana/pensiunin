@@ -200,10 +200,9 @@ export const en: Dict = {
     takesTitleEmployee: "Monthly contribution",
     employeeTakes: (share: string) =>
       `The money paid into your work pension fund each month (about ${share} of your salary). Your employer pays it, sometimes with part taken from your salary.`,
-    saverTakes: (p: { share: string; years: number }) =>
-      `Set aside this much every month (≈${p.share} of your salary) for the next ${p.years} years.`,
-    saverTakesRising: (p: { share: string; growth: string; years: number }) =>
-      `Set aside this much a month this year (≈${p.share} of your salary). Raise it by ${p.growth} each year along with your salary, for the next ${p.years} years.`,
+    saverTakes: (years: number) => `Set aside this much every month for the next ${years} years.`,
+    saverTakesRising: (p: { growth: string; years: number }) =>
+      `Set aside this much a month this year, then raise it by ${p.growth} each year along with your salary, for the next ${p.years} years.`,
     joinLater: (p: { age: number; years: number }) => `Starts at age ${p.age}, when you join in ${p.years} years.`,
     alreadyEnough: "What you've saved already covers this goal, as long as you leave it to grow until you retire. Anything extra is a cushion.",
     checkTitle: "Is it enough?",
@@ -239,13 +238,13 @@ export const en: Dict = {
     verdict: {
       employee: {
         good: { label: "Your pension is enough", text: "Experts often suggest about 70% of your last salary to keep your lifestyle. You're there." },
-        ok: { label: "Your pension is almost enough", text: "Still below the 70% that's often suggested. Some extra savings can close the gap." },
-        low: { label: "Your pension isn't enough yet", text: "Well below the 70% that's often suggested. Extra savings starting now will help a lot." },
+        ok: { label: "Your pension is almost enough", text: "Still below the 70% that's often suggested." },
+        low: { label: "Your pension isn't enough yet", text: "Well below the 70% that's often suggested." },
       },
       saver: {
         good: { label: "Your deposit is light", text: "Under 15% of your salary is a healthy saving habit." },
-        ok: { label: "Your deposit takes commitment", text: "It's a serious amount. Starting earlier or retiring a little later makes it smaller." },
-        low: { label: "Your deposit is heavy", text: "It's a big share of your salary. Try a later retirement age, a smaller goal, or start with what you can and raise it slowly." },
+        ok: { label: "Your deposit takes commitment", text: "It's a serious amount." },
+        low: { label: "Your deposit is heavy", text: "It's a big share of your salary. You can also start with what you can afford and raise it slowly." },
       },
     },
     gap: {
