@@ -212,12 +212,13 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
       {/* 1. The answer, both halves side by side: what you'll get, and what it takes each month. The
           supporting figures sit in one row underneath instead of in floating boxes. */}
       <section className="hero-surface surface-glow top-line @container relative flex flex-col justify-center gap-8 overflow-hidden rounded-3xl border p-6 sm:p-8 lg:col-start-1 xl:gap-10">
-        {/* The mascot, faded, as a quiet mark in the corner of the narrow hero. */}
+        {/* The mascot, faded, as a quiet mark in the corner. On a wide hero the content is centred in a card
+            as tall as the plan card, so the corner stays clear of "What it takes". */}
         <img
           src={`${import.meta.env.BASE_URL}logo.png`}
           alt=""
           aria-hidden
-          className="pointer-events-none absolute -top-4 -right-8 size-40 opacity-15 @[42rem]:hidden"
+          className="pointer-events-none absolute -top-4 -right-8 size-40 opacity-15"
         />
         {/* Side by side only when the hero itself is wide (a container query, not the screen width): on a
             laptop the hero shares its row with the plan card, and a screen breakpoint squeezed "What it takes"
@@ -234,16 +235,20 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
             </p>
             <p className="mt-1 font-medium text-primary">
               {employee ? s.forLife : s.untilAge(payoutAge(r))}
-              <span className="font-normal text-muted-foreground">, {s.todayNote}</span>{" "}
-              {/* What "today's money" and "how long" mean, on request: as two paragraphs at the card's foot
-                  they added a screen's worth of reading on a phone. Paper keeps them (below). */}
-              <span className="inline-flex align-middle print:hidden">
-                <InfoTip label={s.todayNote} bare>
-                  <span className="flex flex-col gap-2">
-                    <span>{s.same.text}</span>
-                    <span>{longText}</span>
-                  </span>
-                </InfoTip>
+              <span className="font-normal text-muted-foreground">, </span>
+              {/* The note and its "?" never split, so the "?" can't drop onto a line of its own. */}
+              <span className="whitespace-nowrap">
+                <span className="font-normal text-muted-foreground">{s.todayNote}</span>{" "}
+                {/* What "today's money" and "how long" mean, on request: as two paragraphs at the card's foot
+                    they added a screen's worth of reading on a phone. Paper keeps them (below). */}
+                <span className="inline-flex align-middle print:hidden">
+                  <InfoTip label={s.todayNote} bare>
+                    <span className="flex flex-col gap-2">
+                      <span>{s.same.text}</span>
+                      <span>{longText}</span>
+                    </span>
+                  </InfoTip>
+                </span>
               </span>
             </p>
             {/* The same money in two years' rupiah, side by side: a "today's money" label alone didn't tell
