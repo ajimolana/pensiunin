@@ -197,7 +197,7 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
   };
 
   return (
-    <div className="mx-auto grid max-w-6xl 2xl:max-w-[88rem] gap-5 px-5 py-8 animate-in fade-in slide-in-from-bottom-4 duration-500 sm:py-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-6 2xl:grid-cols-[minmax(0,1fr)_24rem]">
+    <div className="mx-auto grid max-w-6xl 2xl:max-w-[88rem] gap-4 px-5 py-8 sm:gap-5 animate-in fade-in slide-in-from-bottom-4 duration-500 sm:py-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-6 2xl:grid-cols-[minmax(0,1fr)_24rem]">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:col-start-1">
         <div className="flex flex-col gap-1">
           <p className="hidden text-sm text-muted-foreground print:block">{s.print.madeOn(madeOn)}</p>
@@ -211,7 +211,7 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
 
       {/* 1. The answer, both halves side by side: what you'll get, and what it takes each month. The
           supporting figures sit in one row underneath instead of in floating boxes. */}
-      <section className="hero-surface surface-glow top-line @container relative flex flex-col justify-center gap-8 overflow-hidden rounded-3xl border p-6 sm:p-8 lg:col-start-1 xl:gap-10">
+      <section className="hero-surface surface-glow top-line @container relative flex flex-col justify-center gap-8 overflow-hidden rounded-3xl border p-5 sm:p-8 lg:col-start-1 xl:gap-10">
         {/* The mascot, faded, as a quiet mark in the corner. On a wide hero the content is centred in a card
             as tall as the plan card, so the corner stays clear of "What it takes". */}
         <img
@@ -294,7 +294,7 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
       {/* 3. Is it enough? One shape for every verdict: the words with the amounts beside them, the gauge
           across the whole card, then the ways to close a gap side by side. Two tall halves left one of them
           mostly blank, a different one for each verdict. */}
-      <section aria-label={s.checkTitle} className="surface-glow top-line flex flex-col gap-6 rounded-3xl border p-6 sm:p-8 lg:col-span-2" style={glow(LEVEL_GLOW[level])}>
+      <section aria-label={s.checkTitle} className="surface-glow top-line flex flex-col gap-6 rounded-3xl border p-5 sm:p-8 lg:col-span-2" style={glow(LEVEL_GLOW[level])}>
         <div className={cn("grid gap-5 lg:items-center lg:gap-12", employee && "lg:grid-cols-2")}>
           <div className="flex flex-col gap-3">
             {/* The verdict is the section's heading, worded as the answer ("Your pension is enough"), so no
@@ -412,7 +412,7 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
       </section>
 
       {/* 4. The whole life in one picture: how the money builds up, and how long it lasts. */}
-      <section className="surface-glow top-line flex flex-col gap-4 rounded-3xl border p-4 sm:p-8 lg:col-span-2" style={glow("accent", "0% 0%")}>
+      <section className="surface-glow top-line flex flex-col gap-4 rounded-3xl border p-3 sm:p-8 lg:col-span-2" style={glow("accent", "0% 0%")}>
         <div className="flex flex-col gap-2 px-2 pt-2 sm:p-0">
           <SectionTitle>{s.journey.title}</SectionTitle>
           <p className="text-sm text-pretty text-muted-foreground">
@@ -445,7 +445,7 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
           start over) where the plan card is. A thin full-width tips strip with the buttons stranded under it on the
           left read as leftovers. Phone: tips, then the card, then the disclaimer. */}
       <Tips employee={employee} className="lg:col-start-1 print:hidden" />
-      <section className="surface-glow top-line flex flex-col gap-4 rounded-3xl border p-6 sm:p-8 lg:col-start-2 print:hidden" style={glow("accent", "100% 0%")}>
+      <section className="surface-glow top-line flex flex-col gap-4 rounded-3xl border p-5 sm:p-8 lg:col-start-2 print:hidden" style={glow("accent", "100% 0%")}>
         <SectionTitle>{s.adjustTitle}</SectionTitle>
         <div className="mt-auto flex flex-col gap-1">
           <Button size="lg" className="h-11 w-full rounded-full text-base" onClick={onEdit}>
@@ -551,7 +551,7 @@ function Tips({ employee, className }: { employee: boolean; className?: string }
   const { t } = useI18n();
   const s = t.story;
   return (
-    <section className={cn("surface-glow top-line flex flex-col gap-4 rounded-3xl border p-6 sm:p-8", className)} style={glow("accent", "0% 0%")}>
+    <section className={cn("surface-glow top-line flex flex-col gap-4 rounded-3xl border p-5 sm:p-8", className)} style={glow("accent", "0% 0%")}>
       <SectionTitle>{s.tipsTitle}</SectionTitle>
       {/* A compact numbered list: one line-wrapped row each on phones, three columns from sm. Bordered tiles
           were tried and took far too much room, on phones especially. */}

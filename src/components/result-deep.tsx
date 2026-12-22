@@ -43,7 +43,7 @@ export function WhatIf({
   // Above today's age and, for an employee, above the join age (which may be a planned later one).
   const minRetire = Math.max(params.currentAge + 1, employee ? params.joinAge + 1 : 0);
   return (
-    <section className="surface-glow top-line flex flex-col gap-5 rounded-3xl border p-6 sm:p-8 lg:gap-4 lg:p-6 2xl:gap-5 2xl:p-8" style={glow("accent", "50% -10%", "90% 60%")}>
+    <section className="surface-glow top-line flex flex-col gap-5 rounded-3xl border p-5 sm:p-8 lg:gap-4 lg:p-6 2xl:gap-5 2xl:p-8" style={glow("accent", "50% -10%", "90% 60%")}>
       <div className="flex flex-col gap-3">
         <h2 className="font-semibold">{d.whatIfTitle}</h2>
         {/* The result first, on phones and tablets only: there the answer is scrolled out of view while the
@@ -162,7 +162,7 @@ export function DeepDive({
   return (
     <section
       id="detail"
-      className="surface-glow top-line flex scroll-mt-24 flex-col gap-4 rounded-3xl border p-4 sm:p-8"
+      className="surface-glow top-line flex scroll-mt-24 flex-col gap-4 rounded-3xl border p-3 sm:p-8"
       style={glow("accent", "0% 0%", "60% 30%")}
     >
       <div className="flex flex-col gap-1 px-2 pt-2 sm:p-0">
