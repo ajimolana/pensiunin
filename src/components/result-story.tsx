@@ -146,6 +146,8 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
   const hasWays = gapMonthly > 0 || lower !== null || later !== null;
 
   const lifeAge = Math.round(lifeExpectancyAge(result, r));
+  const noteHead = s.todayNote.slice(0, s.todayNote.lastIndexOf(" "));
+  const noteTail = s.todayNote.slice(s.todayNote.lastIndexOf(" ") + 1);
   const longText = employee
     ? s.howLong({ age: lifeAge, years: lifeAge - r })
     : s.howLongSaver({ payout: payoutAge(r), age: lifeAge });
@@ -235,10 +237,11 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
             </p>
             <p className="mt-1 font-medium text-primary">
               {employee ? s.forLife : s.untilAge(payoutAge(r))}
-              <span className="font-normal text-muted-foreground">, </span>
-              {/* The note and its "?" never split, so the "?" can't drop onto a line of its own. */}
+              <span className="font-normal text-muted-foreground">, {noteHead} </span>
+              {/* Only the note's last word is glued to its "?", so the "?" never sits alone on a line and the
+                  rest of the note still wraps naturally (gluing the whole note pushed it all onto a new line). */}
               <span className="whitespace-nowrap">
-                <span className="font-normal text-muted-foreground">{s.todayNote}</span>{" "}
+                <span className="font-normal text-muted-foreground">{noteTail}</span>{" "}
                 {/* What "today's money" and "how long" mean, on request: as two paragraphs at the card's foot
                     they added a screen's worth of reading on a phone. Paper keeps them (below). */}
                 <span className="inline-flex align-middle print:hidden">
