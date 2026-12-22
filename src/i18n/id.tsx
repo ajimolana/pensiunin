@@ -230,9 +230,8 @@ export const id = {
     journey: {
       title: "Perkembangan danamu",
       employee:
-        "Dana terkumpul sampai kamu pensiun, lalu dipakai membayar pensiunmu tiap bulan. Dana ini dikelola bersama peserta lain, jadi pensiunmu tetap dibayar walaupun kamu hidup lebih lama dari rata-rata.",
-      saver: (p: { payout: number; avg: number }) =>
-        `Tabunganmu bertambah sampai pensiun, lalu diambil tiap bulan sampai umur ${p.payout}. Itu lebih lama dari rata-rata (${p.avg}), supaya uangnya tidak habis kalau kamu panjang umur.`,
+        "Dana terkumpul sampai kamu pensiun, lalu membayar pensiunmu seumur hidup karena dikelola bersama peserta lain.",
+      saver: (payout: number) => `Tabunganmu bertambah sampai pensiun, lalu diambil tiap bulan sampai umur ${payout}.`,
       futureNote: "Angka di grafik memakai nominal masa depan.",
       have: "Dana pensiunmu",
       need: "Dibutuhkan untuk 70% gaji terakhir",

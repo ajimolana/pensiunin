@@ -3,6 +3,7 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } f
 import { useI18n } from "@/i18n/context";
 import { formatRupiahApprox, formatRupiahCompact, formatRupiahRound } from "@/lib/format";
 import type { LifetimePath } from "@/lib/lifetime";
+import { useMediaQuery } from "@/lib/use-media-query";
 
 interface Props {
   path: LifetimePath;
@@ -21,6 +22,9 @@ interface Props {
 export function LifetimeChart({ path, currentAge, retirementAge, lifeAge, needScale }: Props) {
   const { t } = useI18n();
   const j = t.story.journey;
+  // Phones: the plot is about 200px wide for 70-odd years, so the peak's full amount ran into the
+  // "Average" label and the first two age ticks touched. Short amounts, wider tick gaps, a narrower axis.
+  const narrow = !useMediaQuery("(min-width: 40rem)");
   const config = {
     balance: { label: j.have, color: "var(--primary)" },
     need: { label: j.need, color: "var(--muted-foreground)" },
@@ -33,7 +37,8 @@ export function LifetimeChart({ path, currentAge, retirementAge, lifeAge, needSc
 
   // Ticks at the ages that matter, plus every tenth year where there is room.
   const marks = [first, retirementAge, last];
-  for (let a = Math.ceil(first / 10) * 10; a < last; a += 10) if (marks.every((m) => Math.abs(m - a) >= 7)) marks.push(a);
+  const gap = narrow ? 10 : 7;
+  for (let a = Math.ceil(first / 10) * 10; a < last; a += 10) if (marks.every((m) => Math.abs(m - a) >= gap)) marks.push(a);
   const ticks = [...new Set(marks)].sort((a, b) => a - b);
   const muted = "var(--muted-foreground)";
 
@@ -51,7 +56,7 @@ export function LifetimeChart({ path, currentAge, retirementAge, lifeAge, needSc
           </li>
         </ul>
       )}
-    <ChartContainer config={config} className="aspect-auto h-64 w-full sm:h-72 lg:h-80">
+    <ChartContainer config={config} className="aspect-auto h-52 w-full sm:h-72 lg:h-80">
       <ComposedChart data={points} margin={{ top: 28, right: 12, left: 4, bottom: 0 }} accessibilityLayer>
         <defs>
           <linearGradient id="lifetime-fill" x1="0" y1="0" x2="0" y2="1">
@@ -77,7 +82,7 @@ export function LifetimeChart({ path, currentAge, retirementAge, lifeAge, needSc
           tickMargin={8}
           tickFormatter={(v: number) => t.units.ageTick(v)}
         />
-        <YAxis tickLine={false} axisLine={false} width={76} tickFormatter={(v: number) => formatRupiahCompact(v)} />
+        <YAxis tickLine={false} axisLine={false} width={narrow ? 68 : 76} tickFormatter={(v: number) => formatRupiahCompact(v)} />
         {currentAge > first && (
           <ReferenceLine
             x={currentAge}
@@ -139,7 +144,7 @@ export function LifetimeChart({ path, currentAge, retirementAge, lifeAge, needSc
           fill="var(--color-balance)"
           stroke="var(--card)"
           strokeWidth={2}
-          label={{ value: formatRupiahApprox(peak), position: "top", fill: "var(--foreground)", fontSize: 12, fontWeight: 600 }}
+          label={{ value: narrow ? formatRupiahCompact(peak) : formatRupiahApprox(peak), position: "top", fill: "var(--foreground)", fontSize: 12, fontWeight: 600 }}
         />
         {runsOut !== null && (
           <ReferenceDot

@@ -227,9 +227,8 @@ export const en: Dict = {
     journey: {
       title: "Your money over time",
       employee:
-        "The fund builds up until you retire, then pays your pension every month. It is pooled with other members, so your pension keeps coming even if you live longer than average.",
-      saver: (p: { payout: number; avg: number }) =>
-        `Your savings grow until you retire, then you draw on them every month until age ${p.payout}. That's longer than average (${p.avg}), so the money doesn't run out if you live a long life.`,
+        "The fund builds up until you retire, then pays your pension for life, as it's pooled with other members.",
+      saver: (payout: number) => `Your savings grow until you retire, then pay you every month until age ${payout}.`,
       futureNote: "The chart shows future rupiah.",
       have: "Your pension fund",
       need: "Needed for 70% of last salary",

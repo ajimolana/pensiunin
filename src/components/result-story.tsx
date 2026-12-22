@@ -416,7 +416,7 @@ export function ResultStory({ params, result, savings, onChange, onEdit, onResta
         <div className="flex flex-col gap-2 px-2 pt-2 sm:p-0">
           <SectionTitle>{s.journey.title}</SectionTitle>
           <p className="text-sm text-pretty text-muted-foreground">
-            {employee ? s.journey.employee : s.journey.saver({ payout: payoutAge(r), avg: lifeAge })} {s.journey.futureNote}
+            {employee ? s.journey.employee : s.journey.saver(payoutAge(r))} {s.journey.futureNote}
           </p>
         </div>
         <LifetimeChart path={path} currentAge={x} retirementAge={r} lifeAge={lifeAge} needScale={needScale} />
